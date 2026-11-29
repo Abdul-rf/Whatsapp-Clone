@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'auth_screen.dart';
 import 'country.dart';
 
 class PhoneNumberPage extends StatefulWidget {
@@ -115,17 +116,12 @@ class _PhoneNumberPageState extends State<PhoneNumberPage> {
   void nextPage() {
     if (!hasPhoneNumber) return;
 
-    // Day 4:
-    // Navigate to OTP page here.
-
-    /*
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => const OtpVerificationPage(),
+        builder: (_) => AuthScreen(initialPhone: phoneController.text.trim()),
       ),
     );
-    */
   }
 
   // ----------------------------------------------------------

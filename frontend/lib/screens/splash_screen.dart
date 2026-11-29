@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../services/api_service.dart';
+import '../services/auth_storage.dart';
+import 'chats_screen.dart';
 import 'welcome_page.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -13,18 +16,38 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  final ApiService _apiService = ApiService();
+
   @override
   void initState() {
     super.initState();
+    _routeAfterDelay();
+  }
 
-    Timer(const Duration(seconds: 3), () {
-      if (!mounted) return;
+  Future<void> _routeAfterDelay() async {
+    await Future.delayed(const Duration(seconds: 2));
+    if (!mounted) return;
 
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const WelcomePage()),
-      );
-    });
+    final token = await AuthStorage.getToken();
+    if (token != null && token.isNotEmpty) {
+      try {
+        final user = await _apiService.getCurrentUser();
+        if (!mounted) return;
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => ChatsScreen(currentUser: user)),
+        );
+        return;
+      } catch (_) {
+        await AuthStorage.clearToken();
+      }
+    }
+
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (context) => const WelcomePage()),
+    );
   }
 
   @override

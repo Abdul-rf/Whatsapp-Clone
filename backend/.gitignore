@@ -31,3 +31,22 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Local Runtime Data ###
+keys/
+uploads/
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+
+# JWT private keys
+keys/
+*.pem
+*.key
+
+# Uploaded media
+uploads/
+
+# Build files
+target/
